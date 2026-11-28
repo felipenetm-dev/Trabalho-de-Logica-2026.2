@@ -232,3 +232,22 @@ demo :-
 
     writeln("8) Ficha completa do corollahibrido:"),
     ficha(corollahibrido).
+
+/*EXEMPLOS DE CONSULTAS E RESULTADOS (obtidos no SWI-Prolog 10)
+
+   1) Quais veiculos sao economicos?
+      ?- economico(M).
+      M = dolphin ; M = seal ; M = mobi ; M = onix ;
+      M = corollahibrido ; M = havalh6.
+
+   2) Para que serve a hilux?
+      ?- finalidade(hilux, F).
+      F = trabalho ; F = fora_de_estrada.
+
+   3) Quais carros familiares custam ate R$ 200 mil?
+      ?- recomendar(familiar, 200, M).
+      M = spin ; M = corolla ; M = corollahibrido.
+
+   4) Quais sao bons para o primeiro carro?
+      ?- primeiro_carro(M).
+      M = mobi ; M = onix.
