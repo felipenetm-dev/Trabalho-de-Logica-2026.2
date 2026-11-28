@@ -267,3 +267,15 @@ demo :-
    8) O mobi e esportivo?
       ?- esportivo(mobi).
       false.
+   9) Ficha completa de um veiculo:
+      ?- ficha(seal).
+      === seal (byd) ===
+      Categoria:    sedan
+      Combustivel:  eletrico
+      Preco:        R$ 300 mil (premium)
+      Potencia:     531 cv
+      Lugares:      5
+      Finalidades:  [familiar,esportivo]
+      -> Veiculo economico
+      -> Veiculo sustentavel
+*/
