@@ -184,3 +184,22 @@ veiculos_por_finalidade(F, Lista) :-
 mais_barato(F, M, Preco) :-
     findall(P-Mod, (finalidade(Mod, F), preco(Mod, P)), Pares),
     keysort(Pares, [Preco-M | _]).
+    
+% ficha(M)
+% Mostra todas as informacoes e classificacoes de um veiculo.
+ficha(M) :-
+    carro(M, Marca, Categoria, Combustivel),
+    preco(M, Preco),
+    potencia(M, CV),
+    qlugares(M, Lugares),
+    faixa_preco(M, Faixa),
+    findall(F, finalidade(M, F), Finalidades),
+    format("~n=== ~w (~w) ===~n", [M, Marca]),
+    format("Categoria:    ~w~n", [Categoria]),
+    format("Combustivel:  ~w~n", [Combustivel]),
+    format("Preco:        R$ ~w mil (~w)~n", [Preco, Faixa]),
+    format("Potencia:     ~w cv~n", [CV]),
+    format("Lugares:      ~w~n", [Lugares]),
+    format("Finalidades:  ~w~n", [Finalidades]),
+    ( economico(M)   -> writeln("-> Veiculo economico")   ; true ),
+    ( sustentavel(M) -> writeln("-> Veiculo sustentavel") ; true ).
