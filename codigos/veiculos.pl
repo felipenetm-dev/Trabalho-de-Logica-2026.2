@@ -203,3 +203,32 @@ ficha(M) :-
     format("Finalidades:  ~w~n", [Finalidades]),
     ( economico(M)   -> writeln("-> Veiculo economico")   ; true ),
     ( sustentavel(M) -> writeln("-> Veiculo sustentavel") ; true ).
+
+% demo
+% Executa os exemplos de consulta (util na apresentacao).
+demo :-
+    writeln("1) Quais veiculos sao economicos?"),
+    findall(M, economico(M), L1), writeln(L1), nl,
+
+    writeln("2) Para que serve a hilux?"),
+    findall(F, finalidade(hilux, F), L2), writeln(L2), nl,
+
+    writeln("3) Carros familiares ate R$ 200 mil:"),
+    findall(M, recomendar(familiar, 200, M), L3), writeln(L3), nl,
+
+    writeln("4) Bons para primeiro carro:"),
+    findall(M, primeiro_carro(M), L4), writeln(L4), nl,
+
+    writeln("5) Veiculo de trabalho mais barato:"),
+    mais_barato(trabalho, M5, P5),
+    format("~w por R$ ~w mil~n~n", [M5, P5]),
+
+    writeln("6) Veiculos fora de estrada:"),
+    veiculos_por_finalidade(fora_de_estrada, L6), writeln(L6), nl,
+
+    writeln("7) Veiculos sustentaveis e em que faixa de preco estao:"),
+    forall(sustentavel(M7),
+           ( faixa_preco(M7, Fx), format("   ~w: ~w~n", [M7, Fx]) )),
+
+    writeln("8) Ficha completa do corollahibrido:"),
+    ficha(corollahibrido).
