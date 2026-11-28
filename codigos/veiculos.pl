@@ -251,3 +251,19 @@ demo :-
    4) Quais sao bons para o primeiro carro?
       ?- primeiro_carro(M).
       M = mobi ; M = onix.
+   
+   5) Qual o veiculo de trabalho mais barato?
+      ?- mais_barato(trabalho, M, P).
+      M = strada, P = 105.
+
+   6) Quais veiculos andam fora de estrada?
+      ?- veiculos_por_finalidade(fora_de_estrada, L).
+      L = [havalh6, hilux].
+
+   7) Em que faixa de preco esta o mustang?
+      ?- faixa_preco(mustang, F).
+      F = luxo.
+
+   8) O mobi e esportivo?
+      ?- esportivo(mobi).
+      false.
