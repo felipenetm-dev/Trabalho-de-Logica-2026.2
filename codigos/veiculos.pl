@@ -169,3 +169,18 @@ recomendar(Finalidade, Orcamento, M) :-
     finalidade(M, Finalidade),
     preco(M, P),
     P =< Orcamento.
+
+/*PREDICADOS DE CONSULTA*/
+
+% veiculos_por_finalidade(F, Lista)
+% Devolve, em uma lista ordenada, todos os veiculos de uma finalidade.
+veiculos_por_finalidade(F, Lista) :-
+    findall(M, finalidade(M, F), Todos),
+    sort(Todos, Lista).
+
+% mais_barato(F, M, Preco)
+% Encontra o veiculo mais barato de uma finalidade.
+% Monta pares Preco-Modelo, ordena pelo preco e pega o primeiro.
+mais_barato(F, M, Preco) :-
+    findall(P-Mod, (finalidade(Mod, F), preco(Mod, P)), Pares),
+    keysort(Pares, [Preco-M | _]).
